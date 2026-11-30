@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/TestResults/
+.git/
+.gitignore
+.env
+.env.*
+tests/
+oracle/
+rabbitmq/
+scripts/
+**/*.zip

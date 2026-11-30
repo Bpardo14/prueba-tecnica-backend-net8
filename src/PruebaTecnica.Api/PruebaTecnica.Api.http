@@ -1,0 +1,53 @@
+@host = http://localhost:5000
+@id = 51275
+
+### Listar registros
+GET {{host}}/api/datos?pagina=1
+Accept: application/json
+
+### Consultar por ID
+GET {{host}}/api/datos/{{100013}}
+Accept: application/json
+
+### Crear registro
+POST {{host}}/api/datos
+Content-Type: application/json
+
+{
+    "codigo": "PRUEBA-{{$guid}}",
+    "secuencia": 1,
+    "fechaRecepcion": "2026-11-30T16:00:00",
+    "peso": 85.50,
+    "descripcion": "Registro de prueba"
+}
+
+### Actualizar descripcion
+PATCH {{host}}/api/datos/{{100013}}
+Content-Type: application/json
+
+{
+    "descripcion": "Descripcion actualizada"
+}
+
+### Eliminar descripcion
+PATCH {{host}}/api/datos/{{100013}}
+Content-Type: application/json
+
+{
+    "descripcion": null
+}
+
+### Validar campo no permitido
+PATCH {{host}}/api/datos/{{100013}}
+Content-Type: application/json
+
+{
+    "peso": 150
+}
+
+### Validar pagina incorrecta
+GET {{host}}/api/datos?pagina=0
+Accept: application/json
+
+### Eliminar registro
+DELETE {{host}}/api/datos/{{100013}}
